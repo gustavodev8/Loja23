@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nova Coleção -  Boutique-Chic</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Work+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Work Sans', sans-serif;
+            background-color: #ffffff;
+            color: #2c2c2c;
+        }
+
+        .cormorant {
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        /* Header Navigation */
+        .nav-header {
+            border-bottom: 1px solid #e5e5e5;
+            padding: 1.5rem 0;
+            background: white;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 300;
+            color: #1a1a1a;
+            text-decoration: none;
+        }
+
+        .back-button {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #6b6b6b;
+            text-decoration: none;
+            font-size: 0.875rem;
+            font-weight: 400;
+            transition: color 0.3s ease;
+        }
+
+        .back-button:hover {
+            color: #2c2c2c;
+        }
+
+        .back-button svg {
+            width: 18px;
+            height: 18px;
+            stroke-width: 1.5;
+        }
+
+        /* Main Content */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 1.5rem;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .page-title {
+            font-size: 3.5rem;
+            font-weight: 300;
+            color: #1a1a1a;
+            margin-bottom: 1rem;
+            letter-spacing: 0.05em;
+        }
+
+        .decorative-line {
+            width: 60px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #D4AF37, transparent);
+            margin: 1.5rem auto;
+        }
+
+        .page-subtitle {
+            color: #6b6b6b;
+            font-size: 1.125rem;
+            font-weight: 300;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Product Grid */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .product-card {
+            text-decoration: none;
+            color: inherit;
+            transition: transform 0.3s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+        }
+
+        .product-image {
+            width: 100%;
+            aspect-ratio: 3/4;
+            background: linear-gradient(135deg, #f5f5f5 0%, #e8e8e8 100%);
+            border-radius: 0.5rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .product-image::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.1) 0%, transparent 100%);
+        }
+
+        .product-image svg {
+            width: 60px;
+            height: 60px;
+            color: #d4d4d4;
+            stroke-width: 1;
+            position: relative;
+            z-index: 1;
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: white;
+            padding: 0.375rem 0.875rem;
+            border-radius: 2rem;
+            font-size: 0.75rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #2c2c2c;
+            z-index: 2;
+        }
+
+        .product-info {
+            text-align: center;
+        }
+
+        .product-name {
+            font-size: 1.25rem;
+            font-weight: 400;
+            color: #1a1a1a;
+            margin-bottom: 0.5rem;
+        }
+
+        .product-description {
+            font-size: 0.875rem;
+            color: #6b6b6b;
+            font-weight: 300;
+            margin-bottom: 0.75rem;
+        }
+
+        .product-price {
+            font-size: 1.125rem;
+            font-weight: 500;
+            color: #2c2c2c;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            text-align: center;
+            padding: 4rem 0;
+            border-top: 1px solid #e5e5e5;
+        }
+
+        .cta-title {
+            font-size: 2rem;
+            font-weight: 300;
+            color: #1a1a1a;
+            margin-bottom: 1.5rem;
+        }
+
+        .cta-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            background: #2c2c2c;
+            color: white;
+            padding: 1rem 2.5rem;
+            border-radius: 3rem;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .cta-button:hover {
+            background: #1a1a1a;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .cta-button svg {
+            width: 18px;
+            height: 18px;
+            stroke-width: 2;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .page-title {
+                font-size: 2.5rem;
+            }
+
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+                gap: 1.5rem;
+            }
+
+            .nav-container {
+                padding: 0 1rem;
+            }
+
+            .container {
+                padding: 3rem 1rem;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fade-in-up {
+            animation: fadeInUp 0.6s ease-out forwards;
+            opacity: 0;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav-header">
+        <div class="nav-container">
+            <a href="landing-page.html" class="logo cormorant"> Boutique-Chic</a>
+            <a href="landing-page.html" class="back-button">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18" />
+                </svg>
+                Voltar
+            </a>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container">
+        <header class="page-header animate-fade-in-up">
+            <h1 class="page-title cormorant">Nova Coleção</h1>
+            <div class="decorative-line"></div>
+            <p class="page-subtitle">
+                Descubra as últimas tendências em moda feminina. 
+                Peças exclusivas que combinam sofisticação e conforto.
+            </p>
+        </header>
+
+        <div class="products-grid">
+            <a href="#" class="product-card animate-fade-in-up" style="animation-delay: 0.1s;">
+                <div class="product-image" style="background: none; padding: 0;">
+                    <img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=600&q=80" alt="Vestido Midi Linho" style="width: 100%; height: 100%; object-fit: cover; border-radius: 0.5rem;">
+                    <span class="product-badge">Novo</span>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name cormorant">Vestido Midi Linho</h3>
+                    <p class="product-description">Elegância natural</p>
+                    <p class="product-price">R$ 289,90</p>
+                </div>
+            </a>
+
+            <a href="#" class="product-card animate-fade-in-up" style="animation-delay: 0.2s;">
+                <div class="product-image" style="background: none; padding: 0;">
+                    <img src="https://images.unsplash.com/photo-1591369822096-ffd140ec948f?w=600&q=80" alt="Blazer Oversized" style="width: 100%; height: 100%; object-fit: cover; border-radius: 0.5rem;">
+                    <span class="product-badge">Novo</span>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name cormorant">Blazer Oversized</h3>
+                    <p class="product-description">Poder e sofisticação</p>
+                    <p class="product-price">R$ 359,90</p>
+                </div>
+            </a>
+
+            <a href="#" class="product-card animate-fade-in-up" style="animation-delay: 0.3s;">
+                <div class="product-image" style="background: none; padding: 0;">
+                    <img src="https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?w=600&q=80" alt="Calça Wide Leg" style="width: 100%; height: 100%; object-fit: cover; border-radius: 0.5rem;">
+                    <span class="product-badge">Novo</span>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name cormorant">Calça Wide Leg</h3>
+                    <p class="product-description">Conforto moderno</p>
+                    <p class="product-price">R$ 249,90</p>
+                </div>
+            </a>
+
+            <a href="#" class="product-card animate-fade-in-up" style="animation-delay: 0.4s;">
+                <div class="product-image" style="background: none; padding: 0;">
+                    <img src="https://images.unsplash.com/photo-1618932260643-eee4a2f652a6?w=600&q=80" alt="Blusa Seda" style="width: 100%; height: 100%; object-fit: cover; border-radius: 0.5rem;">
+                    <span class="product-badge">Novo</span>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name cormorant">Blusa Seda</h3>
+                    <p class="product-description">Luxo delicado</p>
+                    <p class="product-price">R$ 199,90</p>
+                </div>
+            </a>
+
+            <a href="#" class="product-card animate-fade-in-up" style="animation-delay: 0.5s;">
+                <div class="product-image" style="background: none; padding: 0;">
+                    <img src="https://images.unsplash.com/photo-1583496661160-fb5886a0aaaa?w=600&q=80" alt="Saia Plissada" style="width: 100%; height: 100%; object-fit: cover; border-radius: 0.5rem;">
+                    <span class="product-badge">Novo</span>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name cormorant">Saia Plissada</h3>
+                    <p class="product-description">Movimento e graça</p>
+                    <p class="product-price">R$ 219,90</p>
+                </div>
+            </a>
+
+            <a href="#" class="product-card animate-fade-in-up" style="animation-delay: 0.6s;">
+                <div class="product-image" style="background: none; padding: 0;">
+                    <img src="https://images.unsplash.com/photo-1434389677669-e08b4cac3105?w=600&q=80" alt="Conjunto Tricot" style="width: 100%; height: 100%; object-fit: cover; border-radius: 0.5rem;">
+                    <span class="product-badge">Novo</span>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name cormorant">Conjunto Tricot</h3>
+                    <p class="product-description">Aconchego elegante</p>
+                    <p class="product-price">R$ 329,90</p>
+                </div>
+            </a>
+        </div>
+
+        <!-- CTA Section -->
+        <section class="cta-section">
+            <h2 class="cta-title cormorant">Visite nossa loja completa</h2>
+            <a href="#" class="cta-button">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 1 0-7.5 0v4.5m11.356-1.993 1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 0 1-1.12-1.243l1.264-12A1.125 1.125 0 0 1 5.513 7.5h12.974c.576 0 1.059.435 1.119 1.007ZM8.625 10.5a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm7.5 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z" />
+                </svg>
+                Ver Catálogo Completo
+            </a>
+        </section>
+    </main>
+</body>
+</html>
